@@ -29,6 +29,7 @@ import {
   AlertDisplay,
   OAuthRequestDialog,
   SignInPage,
+  type SignInProviderConfig,
 } from '@backstage/core-components';
 import { createApp } from '@backstage/app-defaults';
 import { AppRouter, FlatRoutes } from '@backstage/core-app-api';
@@ -37,6 +38,16 @@ import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
 import { NotificationsPage } from '@backstage/plugin-notifications';
 import { SignalsDisplay } from '@backstage/plugin-signals';
+
+import { microsoftAuthApiRef } from '@backstage/core-plugin-api';
+
+/* --- Provider de Microsoft para el SignInPage --- */
+const MicrosoftProvider: SignInProviderConfig = {
+  id: 'microsoft', // ¡Este id debe ser exactamente 'microsoft'!
+  title: 'Microsoft',
+  message: 'Sign in using Microsoft',
+  apiRef: microsoftAuthApiRef,
+};
 
 const app = createApp({
   apis,
@@ -58,7 +69,13 @@ const app = createApp({
     });
   },
   components: {
-    SignInPage: props => <SignInPage {...props} auto providers={['guest']} />,
+    SignInPage: props => (
+      <SignInPage
+        {...props}
+        auto
+        providers={[MicrosoftProvider]} // usar 'providers', no 'provider'
+      />
+    ),
   },
 });
 

@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: tatiana-munoz
+spec:
+  profile:
+    displayName: Tatiana Muñoz
+    email: tatianasmunoz_gmail.com#EXT#@tatianasmunozgmail.onmicrosoft.com
+  memberOf: []

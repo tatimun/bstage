@@ -1,0 +1,14 @@
+{
+  "error": {
+    "name": "AuthenticationError",
+    "message": "Missing credentials",
+    "stack": "AuthenticationError: Missing credentials\n    at DefaultHttpAuthService.credentials (C:\\Users\\tatia\\OneDrive\\Documentos\\Backstage\\final-backstage\\backstage\\node_modules\\@backstage\\backend-defaults\\src\\entrypoints\\httpAuth\\httpAuthServiceFactory.ts:179:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)"
+  },
+  "request": {
+    "method": "GET",
+    "url": "/entities?filter=kind=user"
+  },
+  "response": {
+    "statusCode": 401
+  }
+}
